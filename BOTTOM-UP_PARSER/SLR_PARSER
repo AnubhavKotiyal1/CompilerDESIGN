@@ -1,0 +1,28 @@
+
+def parse_C(s, i):
+    if i >= len(s):
+        return -1
+
+    if s[i] == 'd':
+        return i + 1
+
+    if s[i] == 'c':
+        return parse_C(s, i + 1)
+
+    return -1
+
+def slr_parser(s):
+    i = parse_C(s, 0)
+
+    if i == -1:
+        return False
+
+    i = parse_C(s, i)
+    return i == len(s) and i != -1
+
+s = input("Enter string: ")
+
+if slr_parser(s):
+    print("String Accepted")
+else:
+    print("String Rejected")
